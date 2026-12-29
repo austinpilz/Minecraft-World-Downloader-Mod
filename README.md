@@ -13,6 +13,8 @@ Using this addon, I automated world exploration and successfully downloaded the 
 This repository is the code for the addon which works and can be used. I've included a long write-up here on the entire
 project, why I did it, how I planned for it, and successfully archived the entire server overworld.
 
+For servers with many worlds, see [Warp Survey](docs/warp-survey.md).
+
 # Target Server: MinecraftOnline.com
 [MinecraftOnline.com](https://minecraftonline.com) is commonly referred to as the _oldest_ ~~anarchy server~~ Minecraft
 server to still be operating. Their wiki states the server was launched within an hour of Mojang releasing Minecraft multiplayer

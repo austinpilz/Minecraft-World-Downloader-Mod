@@ -1,11 +1,13 @@
 package com.pilzbros.archiver;
 
 import com.pilzbros.archiver.commands.ArchiveCommand;
+import com.pilzbros.archiver.commands.WarpSurveyCommand;
 import com.pilzbros.archiver.hud.HudExample;
 import com.pilzbros.archiver.modules.ArchiveModule;
 import com.pilzbros.archiver.modules.ConflictAvoidanceModule;
 import com.pilzbros.archiver.modules.HelperModule;
 import com.pilzbros.archiver.modules.NotifierModule;
+import com.pilzbros.archiver.modules.WarpSurveyModule;
 import com.pilzbros.archiver.modules.ZigZagArchiveModule;
 import com.mojang.logging.LogUtils;
 import meteordevelopment.meteorclient.addons.GithubRepo;
@@ -27,15 +29,18 @@ public class ArchiverAddon extends MeteorAddon {
         // Modules
         ArchiveModule archiveModule = new ArchiveModule();
         ZigZagArchiveModule zigZagArchiveModule = new ZigZagArchiveModule();
+        WarpSurveyModule warpSurveyModule = new WarpSurveyModule();
 
         Modules.get().add(archiveModule);
         Modules.get().add(new HelperModule(archiveModule));
         Modules.get().add(zigZagArchiveModule);
         Modules.get().add(new ConflictAvoidanceModule());
         Modules.get().add(new NotifierModule());
+        Modules.get().add(warpSurveyModule);
 
         // Commands
         Commands.add(new ArchiveCommand(archiveModule, zigZagArchiveModule));
+        Commands.add(new WarpSurveyCommand(warpSurveyModule));
 
         // HUD
         Hud.get().register(HudExample.INFO);
