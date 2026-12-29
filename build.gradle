@@ -28,6 +28,15 @@ dependencies {
 
     // Meteor
     implementation "meteordevelopment:meteor-client:${project.meteor_version}"
+
+    // Tests, for the parts that don't need a running game
+    testImplementation platform("org.junit:junit-bom:5.13.4")
+    testImplementation "org.junit.jupiter:junit-jupiter"
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+}
+
+test {
+    useJUnitPlatform()
 }
 
 java {
